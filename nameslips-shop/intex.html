@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NameSlip Shop — School Name Slips</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --yellow: #FFD700; --yellow-dark: #e6b800;
+      --blue: #1a3a6b; --blue-mid: #2c5f9e;
+      --orange: #ff6b00; --cream: #fffdf4;
+      --white: #ffffff; --gray: #f5f5f0;
+      --text: #1a1a2e; --muted: #6b6b80;
+      --shadow: 0 6px 28px rgba(0,0,0,0.10); --radius: 16px;
+    }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 40px; background: var(--blue);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-logo { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--yellow); text-decoration: none; }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: rgba(255,255,255,0.8); font-size: 0.92rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cart { background: var(--yellow); color: var(--blue); border: none; padding: 10px 22px; border-radius: 100px; font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .nav-cart:hover { background: var(--white); transform: translateY(-1px); }
+
+    .hero { min-height: 92vh; background: var(--blue); display: flex; align-items: center; padding: 110px 40px 70px; position: relative; overflow: hidden; }
+    .hero-circles { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    .hero-circles span { position: absolute; border-radius: 50%; background: rgba(255,215,0,0.07); }
+    .hero-circles span:nth-child(1) { width:500px;height:500px;top:-100px;right:-80px; }
+    .hero-circles span:nth-child(2) { width:280px;height:280px;bottom:40px;left:30%;background:rgba(255,107,0,0.07); }
+    .hero-circles span:nth-child(3) { width:180px;height:180px;top:100px;left:10%; }
+    .hero-content { position: relative; z-index: 1; max-width: 560px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,215,0,0.15); color: var(--yellow); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; border: 1px solid rgba(255,215,0,0.3); margin-bottom: 24px; }
+    .hero h1 { font-family: 'Baloo 2', cursive; font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.1; color: var(--white); margin-bottom: 18px; }
+    .hero h1 span { color: var(--yellow); }
+    .hero p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.75); max-width: 420px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: var(--yellow); color: var(--blue); padding: 13px 30px; border-radius: 100px; text-decoration: none; font-size: 0.95rem; font-weight: 700; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: var(--white); padding: 13px 30px; border-radius: 100px; text-decoration: none; font-size: 0.95rem; font-weight: 700; border: 2px solid rgba(255,255,255,0.4); transition: border-color 0.2s, transform 0.15s; display: inline-block; }
+    .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+
+    .hero-slip-wrap { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); z-index: 1; }
+    .sample-slip { background: var(--white); border: 3px solid var(--yellow); border-radius: 14px; width: 240px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.3); animation: floatSlip 3.5s ease-in-out infinite; }
+    @keyframes floatSlip { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-12px) rotate(1deg)} }
+    .slip-top { background: var(--yellow); padding: 8px 12px 4px; font-family: 'Baloo 2', cursive; font-size: 0.72rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; }
+    .slip-name-row { padding: 6px 12px 2px; font-size: 0.72rem; color: var(--text); border-bottom: 1px solid #ddd; }
+    .slip-name-row span { color: var(--muted); }
+    .slip-body { display: flex; }
+    .slip-photo { width: 80px; min-height: 110px; background: linear-gradient(160deg, #1a3a6b, #2c5f9e); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0; }
+    .slip-fields { padding: 10px 12px; flex: 1; font-size: 0.72rem; color: var(--text); display: flex; flex-direction: column; gap: 7px; }
+    .slip-field { border-bottom: 1px solid #ccc; padding-bottom: 3px; }
+    .slip-field span { color: var(--muted); }
+
+    .stats-bar { background: var(--yellow); display: flex; justify-content: center; gap: 60px; padding: 22px 40px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Baloo 2', cursive; font-size: 1.7rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .stat-label { font-size: 0.8rem; font-weight: 600; color: var(--blue); opacity: 0.75; }
+
+    .section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-title { font-family: 'Baloo 2', cursive; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+    .section-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 40px; }
+
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card { border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; text-align: center; text-decoration: none; }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .cat-img { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .cat-img.csk { background: linear-gradient(135deg, #1a3a6b, #FFD700); }
+    .cat-img.ipl { background: linear-gradient(135deg, #0d1b2a, #c8102e); }
+    .cat-img.cartoon { background: linear-gradient(135deg, #ff6b9d, #ffa500); }
+    .cat-img.custom { background: linear-gradient(135deg, #2ecc71, #1abc9c); }
+    .cat-label { background: var(--white); padding: 12px; font-weight: 700; font-size: 0.9rem; color: var(--blue); border: 1px solid #eee; border-top: none; border-radius: 0 0 var(--radius) var(--radius); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-card { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 2px solid #eee; transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s; cursor: pointer; }
+    .product-card:hover { box-shadow: var(--shadow); transform: translateY(-5px); border-color: var(--yellow); }
+    .product-slip { width: 100%; height: 180px; display: flex; align-items: stretch; border-bottom: 2px solid #eee; position: relative; overflow: hidden; }
+    .ps-photo { width: 90px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .ps-photo.csk-bg { background: linear-gradient(160deg, #1a3a6b 60%, #FFD700); }
+    .ps-photo.rcb-bg { background: linear-gradient(160deg, #0d0d0d 60%, #c8102e); }
+    .ps-photo.mi-bg  { background: linear-gradient(160deg, #004ba0 60%, #87ceeb); }
+    .ps-photo.dora-bg { background: linear-gradient(160deg, #0077c8 60%, #fff); }
+    .ps-photo.minio-bg { background: linear-gradient(160deg, #f5c518 60%, #4b4b8f); }
+    .ps-photo.kkr-bg  { background: linear-gradient(160deg, #3a1f6e 60%, #ffd700); }
+    .ps-fields { flex: 1; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 9px; background: var(--white); }
+    .ps-row { font-size: 0.72rem; color: var(--text); border-bottom: 1px solid #e0e0e0; padding-bottom: 5px; }
+    .ps-row span { color: #aaa; font-size: 0.68rem; }
+    .ps-badge { position: absolute; top: 10px; right: 10px; background: var(--yellow); color: var(--blue); font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .product-info { padding: 16px 18px; }
+    .product-name { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .product-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 1rem; font-weight: 700; color: var(--orange); }
+    .add-btn { background: var(--blue); color: var(--white); border: none; padding: 8px 18px; border-radius: 100px; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .add-btn:hover { background: var(--yellow); color: var(--blue); transform: translateY(-1px); }
+
+    .how-section { background: var(--blue); padding: 72px 40px; }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .how-section .section-title { color: var(--yellow); }
+    .how-section .section-sub { color: rgba(255,255,255,0.6); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+    .step { background: rgba(255,255,255,0.06); border-radius: var(--radius); padding: 28px 22px; text-align: center; border: 1px solid rgba(255,215,0,0.15); transition: background 0.25s; }
+    .step:hover { background: rgba(255,215,0,0.1); }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--yellow); color: var(--blue); font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .step-icon { font-size: 2rem; margin-bottom: 10px; }
+    .step h4 { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .step p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    footer { background: #0d1b2e; color: rgba(255,255,255,0.5); padding: 36px 40px; text-align: center; font-size: 0.85rem; line-height: 1.8; }
+    footer strong { color: var(--yellow); }
+    footer a { color: var(--yellow); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 90px 20px 60px; }
+      .hero-slip-wrap { display: none; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 48px 20px; }
+      .stats-bar { gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">🏏 NameSlip <span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#categories">Themes</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#">Custom Order</a></li>
+    </ul>
+    <button class="nav-cart">🛒 Cart (0)</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-circles"><span></span><span></span><span></span></div>
+    <div class="hero-content">
+      <span class="hero-badge">⭐ School Name Slips — Made to Order</span>
+      <h1>Fun name slips<br/>kids will <span>love!</span></h1>
+      <p>Custom school name slips featuring your favourite cricket teams and cartoon characters. Perfect for books, notebooks, and bags.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+        <a href="#categories" class="btn-secondary">Browse Themes</a>
+      </div>
+    </div>
+    <div class="hero-slip-wrap">
+      <div class="sample-slip">
+        <div class="slip-top">⭐ CSK Name Slip</div>
+        <div class="slip-name-row"><span>Name : </span>_______________</div>
+        <div class="slip-name-row"><span>School : </span>______________</div>
+        <div class="slip-body">
+          <div class="slip-photo">🏏</div>
+          <div class="slip-fields">
+            <div class="slip-field"><span>Sub : </span>_______</div>
+            <div class="slip-field"><span>Std : </span>__ <span>Div : </span>__</div>
+            <div class="slip-field"><span>Roll No : </span>____</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Themes Available</div></div>
+    <div class="stat"><div class="stat-num">2 Days</div><div class="stat-label">Fast Delivery</div></div>
+    <div class="stat"><div class="stat-num">₹49</div><div class="stat-label">Starting Price</div></div>
+  </div>
+
+  <div class="section" id="categories">
+    <div class="section-title">Browse by Theme</div>
+    <div class="section-sub">Cricket teams, cartoon characters, and more!</div>
+    <div class="categories">
+      <a class="cat-card" href="#products"><div class="cat-img csk">🏆</div><div class="cat-label">CSK</div></a>
+      <a class="cat-card" href="#products"><div class="cat-img ipl">🏏</div><div class="cat-label">All IPL Teams</div></a>
+      <a class="cat-card" href="#products"><div class="cat-img cartoon">🎨</div><div class="cat-label">Cartoons</div></a>
+      <a class="cat-card" href="#products"><div class="cat-img custom">✏️</div><div class="cat-label">Custom Design</div></a>
+    </div>
+  </div>
+
+  <div class="section" id="products">
+    <div class="section-title">Popular Name Slips</div>
+    <div class="section-sub">Each set includes 16 slips — ready to fill in and stick</div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div style="position:relative;">
+          <img src="csk.jpg" alt="CSK Name Slip Set — 16 slips" style="width:100%;height:200px;object-fit:cover;display:block;"/>
+          <div class="ps-badge" style="position:absolute;top:10px;right:10px;">CSK</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">CSK Name Slip Set</div>
+          <div class="product-desc">Chennai Super Kings theme with real player photos. Yellow & blue design. Comes as a sheet of 16 slips — just cut and use!</div>
+          <div class="product-footer"><span class="product-price">₹ 25 / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+       <div style="position:relative;">
+          <img src="rcb.jpg" alt="RCB Name Slip Set — 16 slips" style="width:100%;height:200px;object-fit:cover;display:block;"/>
+          <div class="ps-badge" style="position:absolute;top:10px;right:10px;">RCB</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">RCB Name Slip Set</div>
+          <div class="product-desc">Royal Challengers theme in red & black. Virat Kohli fan favourite. Set of 16 slips.</div>
+          <div class="product-footer"><span class="product-price">₹ 25 / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-slip">
+          <div class="ps-photo mi-bg">💙</div>
+          <div class="ps-fields">
+            <div class="ps-row"><span>Name : </span>___________</div>
+            <div class="ps-row"><span>School : </span>__________</div>
+            <div class="ps-row"><span>Sub : </span>_______</div>
+            <div class="ps-row"><span>Std : </span>__ <span>Div : </span>__</div>
+            <div class="ps-row"><span>Roll No : </span>____</div>
+          </div>
+          <div class="ps-badge">MI</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">MI Name Slip Set</div>
+          <div class="product-desc">Mumbai Indians blue theme. Cool sky blue gradient design. Set of 16 slips.</div>
+          <div class="product-footer"><span class="product-price">₹ - / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-slip">
+          <div class="ps-photo dora-bg">🔵</div>
+          <div class="ps-fields">
+            <div class="ps-row"><span>Name : </span>___________</div>
+            <div class="ps-row"><span>School : </span>__________</div>
+            <div class="ps-row"><span>Sub : </span>_______</div>
+            <div class="ps-row"><span>Std : </span>__ <span>Div : </span>__</div>
+            <div class="ps-row"><span>Roll No : </span>____</div>
+          </div>
+          <div class="ps-badge" style="background:#0077c8;color:white;">CARTOON</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Doraemon Name Slip Set</div>
+          <div class="product-desc">Bright blue Doraemon theme. Kids absolutely love this one. Set of 16 slips.</div>
+          <div class="product-footer"><span class="product-price">₹ 49 / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-slip">
+          <div class="ps-photo minio-bg">💛</div>
+          <div class="ps-fields">
+            <div class="ps-row"><span>Name : </span>___________</div>
+            <div class="ps-row"><span>School : </span>__________</div>
+            <div class="ps-row"><span>Sub : </span>_______</div>
+            <div class="ps-row"><span>Std : </span>__ <span>Div : </span>__</div>
+            <div class="ps-row"><span>Roll No : </span>____</div>
+          </div>
+          <div class="ps-badge" style="background:#f5c518;color:#333;">CARTOON</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Minions Name Slip Set</div>
+          <div class="product-desc">Cheerful yellow Minions design. Fun for younger students. Set of 16 slips.</div>
+          <div class="product-footer"><span class="product-price">₹ 49 / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-slip">
+          <div class="ps-photo kkr-bg">👑</div>
+          <div class="ps-fields">
+            <div class="ps-row"><span>Name : </span>___________</div>
+            <div class="ps-row"><span>School : </span>__________</div>
+            <div class="ps-row"><span>Sub : </span>_______</div>
+            <div class="ps-row"><span>Std : </span>__ <span>Div : </span>__</div>
+            <div class="ps-row"><span>Roll No : </span>____</div>
+          </div>
+          <div class="ps-badge">KKR</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">KKR Name Slip Set</div>
+          <div class="product-desc">Kolkata Knight Riders purple & gold theme. Regal design for fans. Set of 16 slips.</div>
+          <div class="product-footer"><span class="product-price">₹ 49 / set</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CUSTOM ORDER SECTION -->
+  <div style="background:var(--cream);padding:72px 40px;">
+    <div style="max-width:700px;margin:0 auto;text-align:center;">
+      <div style="font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;color:var(--blue);margin-bottom:10px;">Want a Custom Design? 🎨</div>
+      <p style="font-size:0.97rem;color:var(--muted);line-height:1.8;margin-bottom:36px;">Don't see your favourite team or character? We can make name slips with <strong>any theme you want</strong> — just send us a message on WhatsApp!</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:40px;">
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">🏏 Any IPL Team</span>
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">🎬 Any Cartoon</span>
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">🌟 Favourite Actor</span>
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">🎮 Game Characters</span>
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">✏️ Your Own Photo</span>
+        <span style="background:#fff;border:2px solid var(--yellow);color:var(--blue);font-weight:700;font-size:0.85rem;padding:8px 18px;border-radius:100px;">🌈 Any Colour Theme</span>
+      </div>
+      <div style="background:var(--blue);border-radius:20px;padding:36px 32px;box-shadow:0 8px 32px rgba(26,58,107,0.18);">
+        <div style="font-size:2.2rem;margin-bottom:12px;">💬</div>
+        <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:var(--yellow);margin-bottom:8px;">Chat with us on WhatsApp</div>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);margin-bottom:6px;line-height:1.7;">Send us your design idea — team name, character, photo, or colour. We'll send you a preview before printing!</p>
+        <p style="font-size:1rem;font-weight:700;color:var(--white);margin-bottom:24px;">📞 +91 92073 34824</p>
+        <a href="https://wa.me/919207334824?text=Hi!%20I%20want%20a%20CUSTOM%20name%20slip%20design.%20My%20idea%3A%20" target="_blank"
+           style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:14px 32px;border-radius:100px;text-decoration:none;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;box-shadow:0 4px 18px rgba(37,211,102,0.4);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order Custom Design
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="how-section" id="how">
+    <div class="how-inner">
+      <div class="section-title">How it works</div>
+      <div class="section-sub">Order your custom name slips in 4 easy steps</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-icon">🎨</div><h4>Choose a theme</h4><p>Pick from CSK, RCB, MI, KKR, Doraemon, Minions and many more designs.</p></div>
+        <div class="step"><div class="step-num">2</div><div class="step-icon">📝</div><h4>Place your order</h4><p>Add to cart and tell us the student's name or any custom details.</p></div>
+        <div class="step"><div class="step-num">3</div><div class="step-icon">🖨️</div><h4>We print & pack</h4><p>Your name slips are printed in high quality and packed carefully.</p></div>
+        <div class="step"><div class="step-num">4</div><div class="step-icon">🚚</div><h4>Fast delivery</h4><p>Delivered to your door within 2 business days across Kerala.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>🏏 NameSlip Shop</strong> — Custom School Name Slips, Kerala</p>
+    <p>📞 Contact us on WhatsApp &nbsp;·&nbsp; <a href="#">Order Now</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a></p>
+    <p style="margin-top:8px;font-size:0.78rem;">© 2026 NameSlip Shop. Made with ❤️ in Kerala 🌿</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="wa-float"
+     href="https://wa.me/919207334824?text=Hi!%20I%20want%20to%20order%20name%20slips.%20Please%20share%20available%20designs%20and%20prices.%20Thank%20you!"
+     target="_blank"
+     style="
+       position:fixed; bottom:28px; right:28px; z-index:999;
+       background:#25D366; color:#fff;
+       display:flex; align-items:center; gap:10px;
+       padding:13px 22px; border-radius:100px;
+       text-decoration:none; font-family:'Nunito',sans-serif;
+       font-size:0.95rem; font-weight:700;
+       box-shadow:0 6px 24px rgba(37,211,102,0.45);
+       transition:transform 0.2s, box-shadow 0.2s;
+     "
+     onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(37,211,102,0.55)'"
+     onmouseout="this.style.transform='';this.style.boxShadow='0 6px 24px rgba(37,211,102,0.45)'"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Order on WhatsApp
+  </a>
+
+  <script>
+    const WA_NUMBER = '919207334824';
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product-card');
+        const name = card.querySelector('.product-name').textContent;
+        const price = card.querySelector('.product-price').textContent;
+        const msg = encodeURIComponent(
+          'Hi! I want to order:\n\n' +
+          '🛍️ ' + name + '\n' +
+          '💰 Price: ' + price + '\n\n' +
+          'Please confirm availability and delivery details. Thank you!'
+        );
+        btn.textContent = '✓ Opening WhatsApp...';
+        btn.style.background = '#25D366';
+        setTimeout(() => { btn.textContent = 'Order on WhatsApp'; btn.style.background = ''; }, 2000);
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + msg, '_blank');
+      });
+    });
+    // Update all add-btn labels
+    document.querySelectorAll('.add-btn').forEach(btn => btn.textContent = 'Order on WhatsApp');
+  </script>
+</body>
+</html>
